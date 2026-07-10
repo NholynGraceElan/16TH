@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nholyn Grace Elan | Operations & Notion Specialist</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --charcoal: #434343;
+            --charcoal-dark: #2a2a2a;
+            --stone: #B5AEAB;
+            --ivory: #F6F4F2;
+            --sage: #7E9167;
+            --font-main: "Arial", "Inter", sans-serif;
+            --font-script: "Great Vibes", cursive;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--charcoal);
+            color: var(--ivory);
+            font-family: var(--font-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation & Hamburger */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background-color: var(--charcoal-dark);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .logo {
+            height: 50px;
+            filter: brightness(0) invert(1); /* Makes the black logo white for dark theme */
+        }
+
+        .menu-icon {
+            font-size: 30px;
+            cursor: pointer;
+            color: var(--ivory);
+            transition: color 0.3s;
+        }
+
+        .menu-icon:hover {
+            color: var(--sage);
+        }
+
+        /* Side Menu */
+        .side-menu {
+            height: 100%;
+            width: 0;
+            position: fixed;
+            z-index: 1001;
+            top: 0;
+            right: 0;
+            background-color: var(--charcoal-dark);
+            overflow-x: hidden;
+            transition: 0.5s;
+            padding-top: 60px;
+            border-left: 2px solid var(--sage);
+        }
+
+        .side-menu-content {
+            padding: 20px 40px;
+        }
+
+        .side-menu .closebtn {
+            position: absolute;
+            top: 15px;
+            right: 25px;
+            font-size: 36px;
+            color: var(--ivory);
+            text-decoration: none;
+        }
+
+        .side-menu h2 {
+            color: var(--sage);
+            margin-bottom: 15px;
+            margin-top: 30px;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .side-menu p {
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .side-menu form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .side-menu input, .side-menu textarea {
+            width: 100%;
+            padding: 12px;
+            background: var(--charcoal);
+            border: 1px solid var(--stone);
+            color: var(--ivory);
+            border-radius: 4px;
+            font-family: var(--font-main);
+        }
+
+        .side-menu input::placeholder, .side-menu textarea::placeholder {
+            color: var(--stone);
+        }
+
+        .side-menu textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        .side-menu button {
+            background-color: var(--sage);
+            color: var(--ivory);
+            border: none;
+            padding: 12px;
+            cursor: pointer;
+            font-weight: bold;
+            border-radius: 4px;
+            transition: background 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .side-menu button:hover {
+            background-color: #657551;
+        }
+
+        /* Sections / Decks */
+        .deck {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 5% 60px;
+        }
+
+        .bg-dark { background-color: var(--charcoal-dark); }
+        .bg-main { background-color: var(--charcoal); }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+
+        /* Deck 1 */
+        .deck-1 {
+            flex-direction: column;
+            text-align: center;
+        }
+        
+        .deck-1 h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            letter-spacing: 4px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            color: var(--ivory);
+        }
+
+        .deck-1 .tagline {
+            font-family: var(--font-script);
+            font-size: 3rem;
+            color: var(--sage);
+            font-weight: normal;
+        }
+
+        /* Split Layouts */
+        .split {
+            display: flex;
+            width: 100%;
+            align-items: center;
+            justify-content: space-between;
+            gap: 60px;
+        }
+
+        .split > div {
+            flex: 1;
+        }
+
+        .split img {
+            width: 100%;
+            max-width: 500px;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            display: block;
+            margin: 0 auto;
+        }
+
+        /* Deck 2 & 5 Vertical Text */
+        .vertical-text {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .vertical-text h2 {
+            font-size: 2.2rem;
+            border-left: 4px solid var(--sage);
+            padding-left: 20px;
+            color: var(--ivory);
+            font-weight: 600;
+        }
+        
+        .deck-5 .vertical-text h2 {
+            font-size: 3.5rem;
+            letter-spacing: 3px;
+            border-left: none;
+            padding-left: 0;
+            text-align: right;
+            border-right: 6px solid var(--sage);
+            padding-right: 25px;
+        }
+
+        /* Deck 3 */
+        .text-justified p {
+            text-align: justify;
+            font-size: 1.4rem;
+            line-height: 1.8;
+            color: var(--stone);
+            padding: 20px;
+            border: 1px solid var(--sage);
+            border-radius: 8px;
+            background: rgba(126, 145, 103, 0.05);
+        }
+
+        /* Deck 4 */
+        .deck-4 {
+            flex-direction: column;
+        }
+
+        .deck-4 h2 {
+            font-size: 3rem;
+            margin-bottom: 50px;
+            text-align: center;
+            color: var(--ivory);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            width: 100%;
+        }
+
+        .project-grid img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+            transition: transform 0.3s;
+        }
+
+        .project-grid img:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Deck 6 CTA */
+        .deck-6 {
+            flex-direction: column;
+            text-align: center;
+            background: linear-gradient(to bottom, var(--charcoal), var(--charcoal-dark));
+        }
+
+        .cta-phrase {
+            font-size: 2rem;
+            margin-bottom: 40px;
+            color: var(--ivory);
+            max-width: 800px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: var(--stone);
+            color: var(--charcoal-dark);
+            text-decoration: none;
+            font-size: 28px;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            background-color: var(--sage);
+            color: var(--ivory);
+            transform: scale(1.1);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .deck-1 h1 { font-size: 3rem; }
+            .deck-1 .tagline { font-size: 2.2rem; }
+            .deck-5 .vertical-text h2 { font-size: 2.5rem; }
+        }
+
+        @media (max-width: 768px) {
+            .split {
+                flex-direction: column;
+                text-align: center;
+                gap: 40px;
+            }
+
+            .split.reverse {
+                flex-direction: column-reverse;
+            }
+
+            .vertical-text h2 {
+                border-left: none;
+                border-bottom: 2px solid var(--sage);
+                padding-left: 0;
+                padding-bottom: 10px;
+                display: inline-block;
+                margin: 0 auto;
+            }
+
+            .deck-5 .vertical-text h2 {
+                text-align: center;
+                border-right: none;
+                border-bottom: 4px solid var(--sage);
+                padding-right: 0;
+                padding-bottom: 10px;
+            }
+            
+            .text-justified p {
+                text-align: left;
+            }
+            
+            .deck-1 h1 { font-size: 2.2rem; }
+            .deck-1 .tagline { font-size: 1.8rem; }
+            .cta-phrase { font-size: 1.5rem; }
+            
+            .side-menu {
+                width: 100%;
+                border-left: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <img src="logo.png" alt="Nholyn Grace Elan Logo" class="logo">
+        <div class="menu-icon" onclick="openNav()">
+            <i class="fas fa-bars"></i>
+        </div>
+    </header>
+
+    <!-- Sidebar Menu -->
+    <div id="mySideMenu" class="side-menu">
+        <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
+        <div class="side-menu-content">
+            <h2>Contact Info</h2>
+            <p><i class="fas fa-envelope"></i> estilgrace@gmail.com</p>
+            <p><i class="fas fa-phone"></i> 0951 4545 324</p>
+            <p><i class="fas fa-map-marker-alt"></i> Loreto, Dinagat Islands</p>
+
+            <h2>Ask a Question</h2>
+            <form onsubmit="event.preventDefault(); alert('Message sent! I will get back to you soon.'); closeNav();">
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <textarea placeholder="How can I help you?" required></textarea>
+                <button type="submit">Send Message</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- DECK 1: Hero Section -->
+    <section class="deck bg-main deck-1">
+        <div class="container" style="flex-direction: column; justify-content: center;">
+            <h1>NHOLYN GRACE ELAN</h1>
+            <p class="tagline">Turning details into momentum</p>
+        </div>
+    </section>
+
+    <!-- DECK 2: Niches -->
+    <section class="deck bg-dark deck-2">
+        <div class="container split">
+            <div class="left">
+                <img src="about-ipad.png" alt="Nholyn looking at an iPad">
+            </div>
+            <div class="right vertical-text">
+                <h2>Operations Specialist</h2>
+                <h2>Notion Workspace Architect</h2>
+                <h2>Project Management Specialist</h2>
+            </div>
+        </div>
+    </section>
+
+    <!-- DECK 3: Value Proposition -->
+    <section class="deck bg-main deck-3">
+        <div class="container split reverse">
+            <div class="left text-justified">
+                <p>To help entrepreneurs and growing businesses streamline their operations through organized systems, project management, and customized Notion workspaces — turning everyday tasks into measurable momentum.</p>
+            </div>
+            <div class="right">
+                <img src="hero-crossed-arms.png" alt="Nholyn standing with crossed arms">
+            </div>
+        </div>
+    </section>
+
+    <!-- DECK 4: Sample Projects -->
+    <section class="deck bg-dark deck-4">
+        <div class="container" style="flex-direction: column;">
+            <h2>Sample Projects</h2>
+            <div class="project-grid">
+                <img src="project-donut.png" alt="Nholyn Donut Menu Design">
+                <img src="project-notion-1.png" alt="Notion Workspace Project 1">
+                <img src="project-notion-2.png" alt="Notion Workspace Project 2">
+            </div>
+        </div>
+    </section>
+
+    <!-- DECK 5: Focus Value Results -->
+    <section class="deck bg-main deck-5">
+        <div class="container split">
+            <div class="left">
+                <img src="services-dark-theme.png" alt="Nholyn working on laptop in dark aesthetic">
+            </div>
+            <div class="right vertical-text">
+                <h2>FOCUS</h2>
+                <h2>VALUE</h2>
+                <h2>RESULTS</h2>
+            </div>
+        </div>
+    </section>
+
+    <!-- DECK 6: CTA & Socials -->
+    <section class="deck deck-6">
+        <div class="container" style="flex-direction: column; justify-content: center;">
+            <p class="cta-phrase">Ready to streamline your business? Connect with me directly on my platforms.</p>
+            <div class="social-icons">
+                <a href="https://www.instagram.com/nholyngraceofficial/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.facebook.com/profile.php?id=61591601608439" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.tiktok.com/@nholyngraceelan" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                <a href="https://www.linkedin.com/in/nholyn-grace-elan-b6b281378/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scripts -->
+    <script>
+        function openNav() {
+            document.getElementById("mySideMenu").style.width = window.innerWidth <= 768 ? "100%" : "400px";
+        }
+
+        function closeNav() {
+            document.getElementById("mySideMenu").style.width = "0";
+        }
+    </script>
+</body>
+</html>
